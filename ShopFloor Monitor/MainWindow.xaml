@@ -8,16 +8,122 @@
         Title="ShopFloor Monitor — 车间设备监控" Height="900" Width="1440" MinHeight="720" MinWidth="1200"
         WindowStartupLocation="CenterScreen">
     <Grid>
-        <!-- Grid layout for the main window -->
         <Grid.RowDefinitions>
+            <!-- 第 0 行 = 顶部状态栏（固定高度） -->
             <RowDefinition Height="70"/>
-            <RowDefinition Height="*"/> 
+            <!-- 第 1 行 = 中间主体（弹性，占剩余空间） -->
+            <RowDefinition Height="*"/>
+            <!-- 第 2 行 = 底部日志区（固定高度） -->
             <RowDefinition Height="140"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
+            <!-- 第 0 列 = 左侧设备列表（固定宽度） -->
             <ColumnDefinition Width="260"/>
+            <!-- 第 1 列 = 中间实时参数区（弹性） -->
             <ColumnDefinition Width="*"/>
+            <!-- 第 2 列 = 右侧报警列表（固定宽度） -->
             <ColumnDefinition Width="320"/>
         </Grid.ColumnDefinitions>
+
+        <!--
+            跨列判断：
+            顶部状态栏（后续放在第 0 行的元素）挂 Grid.ColumnSpan="3"，横跨第 0~2 列；
+            底部日志区（后续放在第 2 行的元素）同样挂 Grid.ColumnSpan="3"，横跨第 0~2 列。
+            两者都不使用 Grid.RowSpan，因为各自只占单行、横跨三列。
+            左侧设备列表、中间实时参数区、右侧报警列表各占单行单列，不需要 Span。
+        -->
+        <!-- 顶部状态栏（Row 0，横跨 3 列）：左侧标题 + 右侧模拟运行状态 -->
+        <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+                Background="#34495E" BorderBrush="#555555" BorderThickness="1"
+                Padding="20,0">
+            <!-- 2 列布局：标题占剩余宽度（*），状态文字宽度由内容决定（Auto），故不用固定宽度 -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <!-- 第 0 列 = 标题（弹性，占剩余空间） -->
+                    <ColumnDefinition Width="*"/>
+                    <!-- 第 1 列 = 运行状态（Auto：宽度由文字内容决定） -->
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <!-- 深色背景上 WPF 默认文字为黑色，必须显式设浅色 Foreground 才清晰可见 -->
+                <TextBlock Grid.Column="0"
+                           Text="ShopFloor Monitor — 车间设备监控"
+                           FontSize="20" FontWeight="Bold" Foreground="#F0F4F8"
+                           VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1"
+                           Text="● 模拟运行中"
+                           FontSize="14" Foreground="#7FD1AE"
+                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- 左侧设备列表面板（Row 1，Column 0）：标题行 + 内容区 -->
+        <Border Grid.Row="1" Grid.Column="0"
+                Background="#5B3A5C" BorderBrush="#555555" BorderThickness="1"
+                Padding="12">
+            <!-- 2 行布局：与根 Grid 的固定值/* 同一思路——标题由内容撑开（Auto），剩余高度全给内容区（*） -->
+            <Grid>
+                <Grid.RowDefinitions>
+                    <!-- 第 0 行 = 标题（高度随文字内容自适应） -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 第 1 行 = 内容区（弹性，占剩余高度） -->
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <!-- 深色背景上 WPF 默认文字为黑色，需显式设浅色 Foreground；下方留 10 的空隙 -->
+                <TextBlock Grid.Row="0"
+                           Text="设备列表"
+                           FontSize="16" FontWeight="SemiBold" Foreground="#ECF0F1"
+                           Margin="0,0,0,10"/>
+                <!-- 临时占位：后续替换为真正的设备列表 -->
+                <TextBlock Grid.Row="1"
+                           Text="设备数据待接入"
+                           FontSize="12" Foreground="#D0D0D0"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- 中间实时参数区（Row 1，Column 1）—— 占位用，后续替换 -->
+        <Border Grid.Row="1" Grid.Column="1"
+                Background="#1F4E5F" BorderBrush="#555555" BorderThickness="1" Padding="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row ="0" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="实时参数"
+                               FontSize="16" FontWeight="SemiBold" Foreground="#ECF0F1"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1"
+                               Text="当前设备：未选择"
+                               FontSize="16" FontWeight="SemiBold" Foreground="#ECF0F1"
+                               VerticalAlignment="Center"/>
+                </Grid>
+                <TextBlock Grid.Row="1"
+                           Text="参数数据待接入"
+                           FontSize="12" Foreground="#D0D0D0"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+
+
+        </Border>
+
+        <!-- 右侧报警列表（Row 1，Column 2）—— 占位用，后续替换 -->
+        <Border Grid.Row="1" Grid.Column="2"
+                Background="#6B3A2E" BorderBrush="#555555" BorderThickness="1">
+            <TextBlock Text="报警列表"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+
+        <!-- 底部日志区（Row 2，横跨 3 列）—— 占位用，后续替换 -->
+        <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
+                Background="#3E4A2E" BorderBrush="#555555" BorderThickness="1">
+            <TextBlock Text="日志"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
     </Grid>
 </Window>
