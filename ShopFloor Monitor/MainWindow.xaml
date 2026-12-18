@@ -81,17 +81,23 @@
             </Grid>
         </Border>
 
-        <!-- 中间实时参数区（Row 1，Column 1）—— 占位用，后续替换 -->
+        <!-- 中间实时参数区（Row 1，Column 1）：标题行 + 内容区 -->
         <Border Grid.Row="1" Grid.Column="1"
                 Background="#1F4E5F" BorderBrush="#555555" BorderThickness="1" Padding="12">
+            <!-- 2 行布局：与根 Grid 的固定值/* 同一思路——标题行由内容撑开（Auto），剩余高度全给内容区（*） -->
             <Grid>
                 <Grid.RowDefinitions>
+                    <!-- 第 0 行 = 标题行（高度随内容自适应） -->
                     <RowDefinition Height="Auto"/>
+                    <!-- 第 1 行 = 内容区（弹性，占剩余高度） -->
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
+                <!-- 标题行内部 2 列：标题占剩余宽度（*），当前设备文字宽度由内容决定（Auto），故不写死固定值 -->
                 <Grid Grid.Row ="0" Margin="0,0,0,10">
                     <Grid.ColumnDefinitions>
+                        <!-- 第 0 列 = 标题（弹性，占剩余空间） -->
                         <ColumnDefinition Width="*"/>
+                        <!-- 第 1 列 = 当前设备文字（Auto：宽度由文字内容决定） -->
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0"
@@ -100,9 +106,10 @@
                                VerticalAlignment="Center"/>
                     <TextBlock Grid.Column="1"
                                Text="当前设备：未选择"
-                               FontSize="16" FontWeight="SemiBold" Foreground="#ECF0F1"
+                               FontSize="12"  Foreground="#B8D4DC" HorizontalAlignment="Right"
                                VerticalAlignment="Center"/>
                 </Grid>
+                <!-- 临时占位：后续替换为真正的实时参数显示 -->
                 <TextBlock Grid.Row="1"
                            Text="参数数据待接入"
                            FontSize="12" Foreground="#D0D0D0"
