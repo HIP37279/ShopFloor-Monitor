@@ -119,18 +119,75 @@
 
         </Border>
 
-        <!-- 右侧报警列表（Row 1，Column 2）—— 占位用，后续替换 -->
+        <!-- 右侧报警列表面板（Row 1，Column 2）：标题行 + 内容区 -->
         <Border Grid.Row="1" Grid.Column="2"
-                Background="#6B3A2E" BorderBrush="#555555" BorderThickness="1">
-            <TextBlock Text="报警列表"
-                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                Background="#6B3A2E" BorderBrush="#555555" BorderThickness="1" Padding="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <!-- 第 0 行：标题行，Auto 由标题内容高度决定 -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 第 1 行：内容区，* 占满剩余空间 -->
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <!-- 第 0 行：内部 2 列小 Grid，左列 * 占满、右列 Auto 自适应 -->
+                <Grid Grid.Row="0" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="报警列表"
+                               FontSize="16" FontWeight="SemiBold" Foreground="#ECF0F1"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1"
+                               Text="未确认：0"
+                               FontSize="12"  Foreground="#B8D4DC" HorizontalAlignment="Right"
+                               VerticalAlignment="Center"/>
+                </Grid>
+                <!-- 第 1 行：临时占位，后续替换 -->
+                <TextBlock Grid.Row="1"
+                           Text="报警数据待接入"
+                           FontSize="12" Foreground="#D0D0D0"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
         </Border>
 
-        <!-- 底部日志区（Row 2，横跨 3 列）—— 占位用，后续替换 -->
+        <!-- 底部日志区（Row 2，横跨 3 列）：标题行 + 内容区 -->
         <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
-                Background="#3E4A2E" BorderBrush="#555555" BorderThickness="1">
-            <TextBlock Text="日志"
-                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                Background="#3E4A2E" BorderBrush="#555555" BorderThickness="1"
+                Padding="12">
+            <!-- 2 行布局：与根 Grid 的固定值/* 同一思路——标题行由内容撑开（Auto），剩余高度全给内容区（*） -->
+            <Grid>
+                <Grid.RowDefinitions>
+                    <!-- 第 0 行 = 标题行（Auto：高度随文字内容自适应） -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- 第 1 行 = 内容区（弹性，占剩余高度） -->
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <!-- 内部 2 列小 Grid：标题占剩余宽度（*），条数文字宽度由内容决定（Auto），故不写死固定值 -->
+                <Grid Grid.Row="0" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <!-- 第 0 列 = 标题（弹性，占剩余空间） -->
+                        <ColumnDefinition Width="*"/>
+                        <!-- 第 1 列 = 日志条数文字（Auto：宽度由文字内容决定） -->
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <!-- 深色背景上 WPF 默认文字为黑色，需显式设浅色 Foreground 才清晰可见 -->
+                    <TextBlock Grid.Column="0"
+                               Text="运行日志"
+                               FontSize="16" FontWeight="SemiBold" Foreground="#ECF0F1"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1"
+                               Text="共 0 条"
+                               FontSize="12"  Foreground="#B8D4DC" HorizontalAlignment="Right"
+                               VerticalAlignment="Center"/>
+                </Grid>
+                <!-- 临时占位：后续替换为真正的运行日志 -->
+                <TextBlock Grid.Row="1"
+                           Text="日志数据待接入"
+                           FontSize="12" Foreground="#D0D0D0"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
         </Border>
     </Grid>
 </Window>
