@@ -13,5 +13,5 @@
         public DeviceState State { get; init; } = DeviceState.Idle;
         /// <summary>该设备对应的参数定义集合，用于描述可采集/显示的参数；默认为空集合。</summary>
         public IReadOnlyList<ParameterDef> Parameters { get; init; } = Array.Empty<ParameterDef>();
-}
+    }
 }
